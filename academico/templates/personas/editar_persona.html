@@ -1,0 +1,35 @@
+<!-- personas/templates/personas/editar_persona.html -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Persona</title>
+</head>
+<body>
+
+    <h1>Editar Persona</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Nombre:</label><br>
+        <input type="text" name="nombre" value="{{ persona.nombre }}" required><br><br>
+
+        <label>Apellido 1:</label><br>
+        <input type="text" name="apellido1" value="{{ persona.apellido1 }}" required><br><br>
+
+        <label>Apellido 2:</label><br>
+        <input type="text" name="apellido2" value="{{ persona.apellido2 }}" required><br><br>
+
+        <label>Fecha de nacimiento:</label><br>
+        <input type="date" name="fecha_nacimiento" value="{{ persona.fecha_nacimiento|date:'Y-m-d' }}" required><br><br>
+
+        <button type="submit">Actualizar</button>
+    </form>
+
+    <br>
+    <a href="{% url 'listar_personas' %}">Volver</a>
+
+</body>
+</html>

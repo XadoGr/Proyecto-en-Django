@@ -1,0 +1,15 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Archivos compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Base de datos local (¡no se debe subir al repositorio!)
+db.sqlite3
+
+# Archivos de PyCharm
+.idea/

@@ -1,0 +1,52 @@
+<!-- personas/templates/personas/listar_personas.html -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Personas</title>
+</head>
+<body>
+
+    <h1>Listado de Personas</h1>
+
+    <a href="#">Agregar persona</a>
+
+    <br><br>
+
+    {% if personas %}
+        <table border="1" cellpadding="8">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido 1</th>
+                    <th>Apellido 2</th>
+                    <th>Fecha de nacimiento</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for persona in personas %}
+                    <tr>
+                        <td>{{ persona.id }}</td>
+                        <td>{{ persona.nombre }}</td>
+                        <td>{{ persona.apellido1 }}</td>
+                        <td>{{ persona.apellido2 }}</td>
+                        <td>{{ persona.fecha_nacimiento }}</td>
+                        <td>
+                            <a href="#">Editar</a>
+                            |
+                            <a href="#">Eliminar</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No existen personas registradas.</p>
+    {% endif %}
+
+</body>
+</html>
